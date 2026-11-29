@@ -1,47 +1,66 @@
-# Cauvis 
-## Towards Single-Source Domain Generalized Object Detection via Causal Visual Prompts
+# Single-Source Domain Generalized Object Detection (SDGOD) on Frozen VFMs
 
-<div align="center">
-    Chen Li, Huiying Xu, Changxin Gao <sup>*</sup>, Zeyu Wang, Yun Liu, Xinzhong Zhu <br>
-    <sup>1</sup> Huazhong University of Science and Technology, 
-    <br>
-    * Corresponding Author.
-    <br>
-</div>
+本仓库记录单源域泛化目标检测（SDGOD）的研究代码与实验进展。代码基于 [Cauvis](https://github.com/lichen1015/Cauvis)（NeurIPS 2025），在其上增加了诊断分析工具和若干实验方法。
 
-<div align="center">
-    <img src="assets/overview_of_cauvis.png">
-</div>
+> 部分最新代码尚未提交，本次只更新 README。
 
-> **TL;DR**: Cauvis (Causal Visual Prompts) tackles single-source domain generalized object detection by combining cross-attention visual prompts with a dual-branch adapter. The prompts suppress spurious correlation, while the adapter disentangles causal vs. non-causal features and adapts via high-frequency (Fourier) extraction, delivering state-of-the-art gains on SDGOD benchmark and Cityscapes-C.
+## 任务设定
 
+- 数据集：Diverse Weather（[Single-DGOD](https://github.com/AmingWu/Single-DGOD)），7 类：bus, bike, car, motor, person, rider, truck。
+- 源域：`daytime_sunny`；目标域：`daytime_foggy`、`dusk_rainy`、`night_rainy`、`Night-Sunny`。
+- 模型：DINOv2-L 主干（patch 16，640×640 输入，40×40 token）+ DINO 检测器。默认冻结主干，只训练 ChannelMapper、DINO Transformer 与检测头。
+- 指标：VOC mAP@0.5（`SDGODMetric`）；评测忽略边长小于 32 px 的框。
+- 约束：方法设计和选择不使用任何目标域知识（不按目标域挑增广或 prompt，不使用 BDD 天气标签）。
 
----
+## 主要结果（目标域 mAP@0.5）
 
-## News
-- **2025-10-22**: Pretrained weights released.
-- **2025-10-15**: Code released; training logs for Cityscapes-C / BDD100K-C are now available.
-- **2025-09-18**: Paper accepted to NeurIPS 2025 🎉
+| 模型 | 训练轮数 | 源域 | foggy | dusk_rainy | night_rainy | Night-Sunny | 目标域平均 |
+|---|---|---|---|---|---|---|---|
+| baseline（冻结主干） | 12 | 72.06 | 55.95 | 61.96 | 44.97 | 59.70 | 55.65 |
+| deeppyr（四个尺度都取深层 20–23） | 12 | 71.95 | 54.50 | 62.23 | 47.11 | 59.57 | 55.85 |
+| SET-HBS（CVPR 2025 小目标模块） | 12 | 72.65 | 56.37 | 61.61 | 44.76 | 59.52 | 55.57 |
+| baseline | 4 | 61.12 | 46.16 | 49.97 | 38.01 | 48.65 | 45.70 |
+| deeppyr | 4 | 62.57 | 47.82 | 52.74 | 40.27 | 52.19 | 48.26 |
+| SET-HBS | 4 | 61.14 | 45.48 | 52.55 | 40.62 | 50.32 | 47.24 |
 
----
+参考（论文报告，DINO 检测头）：Cauvis 57.5，SCoA（ICML 2026）59.4，GIFT（NeurIPS 2026）59.4。
 
-## Table of Contents
-- [Installation](##installation)
-- [Data Preparation](##DataPreparation)
-- [Results](##Results)
-- [Train / Eval](##TrainEval)
-- [Pretrained Weights](##Pretrained)
+## 主要发现
 
-## Installation
-### Pretrained DINOv2 
-Our DINOv2 weights here are primarily derived from [Rein](https://github.com/w1oves/Rein) repository
-* **Download:** Download pre-trained weights from [facebookresearch](https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth) .
-* **Convert** 
-  ```bash
-  python tools/convert_models/convert_dinov2.py checkpoints/dinov2_vitl14_pretrain.pth checkpoints/dinov2_converted_1024.pth --height 1024 --width 1024
-  ```
-  
-### environment
+1. **域偏移造成的掉点集中在中小目标。** 32–48 px 物体的保留率（目标域 AP / 源域 AP）在 foggy 上只有 0.31、night_rainy 上 0.46，而大于 192 px 的物体接近 1。均匀的人工退化下规律相同，样本最多的 car 类也相同，排除了距离和样本稀缺的解释。
+2. **冻结 DINOv2 的跨域稳定性随层深单调上升。** 线性探针显示浅层（第 7、11 层）最脆弱，而检测器的细尺度层恰好取自这些层。
+3. **不是分辨率不够，而是退化把小物体的像素信息抹掉了。** 输入从 640 提高到 1280，退化图上的小目标不回升，浓雾下反而下降。
+4. **4 轮实验的提升到 12 轮全部消失。** deeppyr 与 SET-HBS 在 4 轮时目标域平均分别高 2.6 和 1.5，12 轮时与 baseline 持平；4 轮的优势来自收敛更快，而非上限更高。
+5. **最小目标离不开浅层细节。** 12 轮时 deeppyr 在 32–48 px 上四个目标域一致下降（平均 −2.9，源域也下降），在 96–192 px 上提升约 1.7。
+6. **SET-HBS 在冻结主干下无效。** 主要原因是辅助损失无法影响冻结的主干，且 SET 面向的是小于 16 px 的极小目标，与本基准的尺寸范围不同。
+
+## 已放弃的方向
+
+- DirectionBankDRO / ContextDRO：特征空间的最坏情况扰动，伪域验证不如 baseline。
+- 测试时适配：属于域适应，不符合域泛化设定。
+- 在冻结主干上改结构（deeppyr、SET-HBS）：12 轮无提升。
+
+## 当前进展
+
+主流框架是 VFM + 参数高效微调（PEFT），SCoA 与 GIFT 的提升都来自微调主干。下一步先对 GIFT 公开权重做剩余误差诊断（按尺寸、按层的跨域稳定性、按错误类型、按类别），据此确定要解决的具体问题，再设计可插到不同 PEFT 方法上的模块。
+
+## 代码说明
+
+- `configs/cauvis/dinov2_freeze_dinohead_bs2x8_sdgod.py`：冻结主干的 baseline。
+- `configs/cauvis/deeppyr_*`、`configs/cauvis/dirbank_*`：各实验配置。
+- `tools/pseudo_domain/`：诊断与统计工具，主要包括：
+  - `dump_preds.py`：保存逐图预测和 GT，用于后续分析；
+  - `size_ap.py`：按物体尺寸分组的 AP 与保留率；
+  - `bootstrap_ap.py`：按图片配对的 bootstrap 显著性检验；
+  - `make_pseudo_val.py`：在源域测试图上生成均匀人工退化的伪域；
+  - `probe_size_res.py`：冻结 DINOv2 的逐层、按尺寸 RoI 线性探针。
+
+相对上游 Cauvis 的修改：`s_dgod_voc_metric.py` 按样本记录所属域（修复上游只取 `data_samples[0]` 的问题）；`xml_style.py` 用 PIL 读取图像尺寸以加快数据集初始化；`frozendino.py` 的 `train()` 返回 `self`。
+
+## 环境与数据
+
+环境、DINOv2 权重转换和数据准备与 [Cauvis](https://github.com/lichen1015/Cauvis) 相同：
+
 ```bash
 conda create -n cauvis -y python=3.10
 pip3 install torch==2.2.0 torchvision==0.17.0 --index-url https://download.pytorch.org/whl/cu118
@@ -50,112 +69,27 @@ pip install albumentations==1.4.4 timm einops
 pip install -U openmim
 mim install mmengine
 mim install mmcv==2.2.0
-#git clone https://github.com/open-mmlab/mmcv.git
-#cd mmcv && pip install -r requirements/optional.txt && pip install -e . -v
-pip install xformers==0.0.24 # torch 2.2
+pip install xformers==0.0.24
 pip install -v -e .
 pip install numpy==1.26.0
+
+python tools/convert_models/convert_dinov2.py checkpoints/dinov2_vitl14_pretrain.pth checkpoints/dinov2_converted_640.pth --height 640 --width 640
 ```
 
-## DataPreparation
-Download the [SDGOD]((https://github.com/AmingWu/Single-DGOD)) dataset and organize it in `dataset` folder as follows:
-```
-|-- Single-DGOD/
-|   |-- Daytime_Sunny/
-|   |   |-- daytime_clear/
-|   |       |-- VOC2007
-|   |           |-- Annotations
-|   |               |-- 0a0a0b1a-7c39d841.xml
-|   |               |-- ...xml
-|   |           |-- ImageSets
-|   |               |-- Main
-|   |                   |-- train.txt
-|   |                   |-- ...txt
-|   |           |-- JPEGImages
-|   |               |-- 0a0a0b1a-7c39d841.jpg
-|   |-- DaytimeFoggy/
-|   |-- Dusk-rainy/
-|   |-- Night_rainy/
-|   |-- Night-Sunny/
+数据放在 `data/<domain>/VOC2007/` 下（`daytime_sunny`、`daytime_foggy`、`dusk_rainy`、`night_rainy`、`Night-Sunny`）。
+
+## 训练与测试
+
+```bash
+# 训练（单卡，训练完后测试全部域）
+PYTHONPATH=. python tools/train.py configs/cauvis/dinov2_freeze_dinohead_bs2x8_sdgod.py --work-dir work_dirs/baseline_12ep
+PYTHONPATH=. python tools/test.py configs/cauvis/dinov2_freeze_dinohead_bs2x8_sdgod.py work_dirs/baseline_12ep/epoch_12.pth
+
+# 逐图预测 → 尺寸分析 / bootstrap
+PYTHONPATH=. python tools/pseudo_domain/dump_preds.py <config> <ckpt> --domains daytime_foggy dusk_rainy night_rainy --out preds.pkl
+PYTHONPATH=. python tools/pseudo_domain/size_ap.py --fine <source_clean.pkl> preds.pkl
 ```
 
+## 致谢
 
-## Results
-
-**Performance on SDGOD:**
-
-| Model  | Day Clear | Day Foggy | Dusk Rainy | Night Rainy | Night Clear | Avg. |                     Log                      |
-|:------:|:---------:|:---------:|:----------:|:-----------:|:-----------:|:----:| :------------------------------------------: |
-| Cauvis |   73.7    |   56.5    |    64.6    |    47.6     |    61.2     | 60.7 |  [log](resources/sdgod/Cauvis_DINOv2.log) |
-
-**Comparison with SOTA PEFT Method on SDGOD:**
-
-| Model  | Backbone | Day Clear | Day Foggy | Dusk Rainy | Night Rainy | Night Clear | Avg. |                     Log                      |
-|:------:|:--------:|:---------:|:---------:|:----------:|:-----------:|:-----------:|:-----------:| :------------------------------------------: |
-| Cauvis | DINOv2-L |   73.7    |   56.5    |    64.6    |    47.6     |    61.2     | 60.7 |  [log](resources/sdgod/Cauvis_DINOv2.log) |
-| Cauvis |  SAM-H   |   72.2    |   53.7    |    55.8    |    31.5     |    55.7     | 53.8 |  [log](resources/sdgod/Cauvis_SAM.log) |
-| Cauvis | EVA02-L  |   69.7    |   50.2    |    57.6    |    34.2     |    48.1     | 52.0 |  [log](resources/sdgod/Cauvis_EVA02.log) |
-
-
-**Corruption Detection Performance for Cityscpaes-C:**
-
-| Model  |  Detector  | Guass | Shot | Impul | Defocus | Glass | Motion | Zoom | Snow | Frost | Foggy | Bright | Contrast | Elas |  Pixel   | JPEGImages |    mPC    |                        Log                        |
-|:------:|:----------:|:-----:|:----:|:-----:|:-------:|:-----:|:------:|:----:|:----:|:-----:|:------:|:-----:|:--------:|:----:|:--------:|:----------:|:---------:|:-------------------------------------------------:|
-| Cauvis | FasterRCNN | 16.8  | 19.8 | 15.2  |  41.4   | 34.0  |  39.2  | 15.8 | 29.8 | 36.7  |  48.8  |   53.0   | 49.5 | 52.0 |    43.9  |    38.8    |    35.6   | [log](resources/cityscapes/Cauvis_cityscapes.log) |
-
-
-**Corruption Detection Performance for BDD100k-C:**
-
-| Model  |  Detector  | Guass | Shot | Impul | Defocus | Glass | Motion | Zoom | Snow | Frost | Foggy | Bright | Contrast | Elas | Pixel | JPEGImages | mPC  |                       Log                        |
-|:------:|:----------:|:-----:|:----:|:-----:|:-------:|:-----:|:------:|:----:|:----:|:-----:|:-----:|:------:|:--------:|:----:|:-----:|:----------:|:----:|:------------------------------------------------:|
-| Cauvis | FasterRCNN | 34.4  | 36.5 | 33.3  |  44.3   | 41.1  |  43.1  | 21.6 | 41.1 | 42.3  | 54.8  |  53.9  |   54.0   | 51.2 | 51.3  |    50.4    | 43.6 | [log](resources/bdd100k_c/cauvis_fasterrcnn.log) |
-
-## TrainEval
-
-**Train on SDGOD**
-```shell
-# train
-bash tools/dist_train.sh configs/cauvis/cauvis_dinov2_dinohead_bs1x4_sdgod.py 8 --amp --work-dir ./work_dir/cauvis --find_unused_parameters
-# test
-bash tools/dist_test.sh configs/cauvis/cauvis_dinov2_dinohead_bs1x4_sdgod.py path/to/your.pth 8 --work-dir ./work_dir/test_cauvis
-```
-
-**Validating Performance on Cityscapes-C**
-
-```shell
-# Train on Source Domain (Cityscapes)
-bash tools/dist_train.sh configs/cauvis/cauvis-faster-rcnn_r50_fpn_cityscapes.py 8 --amp --work-dir ./work_dir/cauvis --find_unused_parameters
-
-# test on Target Domain
-bash tools/dist_test_robustness.sh configs/cauvis/cauvis-faster-rcnn_r50_fpn_cityscapes.py path/to/your/epoch_12.pth 8 --out path/to/your/xxx.pkl --work-dir ./work_dir --corruptions benchmark
-# next step
-python tools/analysis_tools/test_robustness.py configs/cauvis/cauvis-faster-rcnn_r50_fpn_cityscapes.py path/to/your.pth --out /path/to/xxx.pkl --work-dir ./work_dir --corruptions benchmark 
-```
-
-## Pretrained
-We re-ran the experiments with this codebase on 4×RTX 4090 GPUs and provide the resulting checkpoints below.
-
-| Model  | Dataset / Setting               | Link |
-|------- |---------------------------------|------|
-| Cauvis | SDGOD, Cauvis + DINOv2 ViT-L/14 | [Google Drive](https://drive.google.com/file/d/1ZjddVB0h4ZYjZ3g2ve6BsQUamvOidTxj/view?usp=sharing) |
-
-| Model  | Day Clear | Day Foggy | Dusk Rainy | Night Rainy | Night Clear | Avg. |
-|:------:|:---------:|:---------:|:----------:|:-----------:|:-----------:|:----:| 
-| Cauvis |   74.2    |   56.5    |   65.0    |    47.5     |    60.6     | 60.8 | 
-
-**Usage:**
-1. Download the file from the link above.
-2. Place it under `weights/` (create the folder if it doesn’t exist), e.g.: `weights/cauvis_dinohead.pth`
-3. Run evaluation:
-
-```shell
-python tools/test.py \
-  configs/cauvis/cauvis_dinov2_dinohead_bs1x4_sdgod.py \
-  weights/cauvis_dinohead.pth
-```
-
-> Tip: if you keep checkpoints elsewhere, pass the path via `/path/to/your_checkpoint.pth`.
-
-
-## Acknowledgment
-Our implementation is mainly based on [MMdetection](https://github.com/open-mmlab/mmsegmentation) and [Rein](https://github.com/w1oves/Rein). Thanks for their authors.
+本仓库基于 [Cauvis](https://github.com/lichen1015/Cauvis)、[MMDetection](https://github.com/open-mmlab/mmdetection) 和 [Rein](https://github.com/w1oves/Rein)。
