@@ -63,6 +63,9 @@ from .dinov2_reins import ReinsDINO
 from .frozendino import FrozenDINO
 from .context_dro_dino import ContextDRODINO, ContextDROv2DINO
 from .direction_bank_dro import DirectionBankDRODINO
+from .sethbs_dino import FrozenDINOwithHBS
+# Import registers HierarchicalBackgroundSmoothing on MODELS.
+from ..layers.sethbs import HierarchicalBackgroundSmoothing  # noqa: F401
 
 __all__ = [
     'ATSS', 'BaseDetector', 'SingleStageDetector', 'TwoStageDetector', 'RPN',
@@ -76,6 +79,7 @@ __all__ = [
     'MaskFormer', 'DDOD', 'Mask2Former', 'SemiBaseDetector', 'SoftTeacher',
     'RTMDet', 'Detectron2Wrapper', 'CrowdDet', 'CondInst', 'BoxInst',
     'DetectionTransformer', 'ConditionalDETR', 'DINO', 'DABDETR', 'GLIP',
-    'DDQDETR', 'GroundingDINO', "YOLODetector", 'ReinsDINO', 'ContextDRODINO',
-    'ContextDROv2DINO', 'DirectionBankDRODINO'
+    'DDQDETR', 'GroundingDINO', "YOLODetector", 'ReinsDINO', 'FrozenDINO',
+    'ContextDRODINO', 'ContextDROv2DINO', 'DirectionBankDRODINO',
+    'FrozenDINOwithHBS',
 ]
