@@ -126,3 +126,6 @@ checkpoints/
 *.pt
 *.py~
 *.sh~
+
+# local paper archive, too large for git
+papers/paper.zip
