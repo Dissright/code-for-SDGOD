@@ -129,3 +129,9 @@ checkpoints/
 
 # local paper archive, too large for git
 papers/paper.zip
+
+# local GIFT runtime artifacts
+GIFT/data
+GIFT/checkpoints/
+GIFT/weights/
+GIFT/work_dirs/
