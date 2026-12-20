@@ -55,3 +55,21 @@ tail -f work_dirs/gift_delta/delta_1gpu_acc1_bs2_12ep/launch.log
 ```
 
 训练通过 nohup 和 setsid 在后台启动。脚本显示进程号和日志路径后即可断开 SSH。重新登录后可用上面的 tail 命令查看进度，按 Ctrl+C 只退出日志查看。服务器重启或系统主动清理进程仍会中断训练。续训时保持卡数和 DELTA_BATCH 相同，确认目录中已有 last_checkpoint，再设置 DELTA_RESUME=1。
+
+## 验证后的模式恢复及配对检查
+
+旧版 GIFT 在第一次验证后没有重新启用适配器 DropPath。保留旧版 control 和 delta 供历史实验复现。新实验可分别使用 control-fixed、delta-fixed，二者都读取 configs/cauvis/gift_delta_modes.py 并使用单独目录。原实验的比较顺序见 [诊断记录](诊断记录.md)。
+
+在项目根目录复核已训练模型，以下命令只做检查和推理。沿用前述源域缓存，需要本机第 12 轮权重。CPU 模式按原图选出的 97 个实例覆盖 85 张图，逐图跳过已完成缓存。若权重或图像改变，请先将旧缓存另存。
+
+```bash
+export PYTHONPATH="$PWD/../GIFT:$PWD/tools/gift_delta:$PWD/tools/gift_localization"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+py="$HOME/miniconda3/envs/cauvis/bin/python"
+mkdir -p work_dirs/gift_delta/audit_cpu
+"$py" tools/gift_delta/check_modes.py
+"$py" tools/gift_delta/check_fixed.py
+"$py" tools/gift_delta/weights_audit.py
+AUDIT_CPU=1 "$py" tools/gift_delta/audit.py
+"$py" tools/gift_delta/audit_report.py
+```

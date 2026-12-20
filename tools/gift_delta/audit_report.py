@@ -77,6 +77,15 @@ for i in ids:
     keys.extend((i, g, c, cohort.get((i, g), -1)) for g, c in enumerate(ann['labels']))
     predictions.append(np.array([[score(x, ann) for x in view] for view in raw]))
 features = np.array(features)
+# Reconstruct spatial vs. image-wide components relative to frozen feature energy.
+# On a regular grid the per-channel spatial mean and the centered map are orthogonal.
+power = features[..., 0]**2
+spatial = power*features[..., 2]
+drift = features[..., 1]*(power+1e-4)
+spatial_drift = spatial*features[..., 3]
+assert (drift >= spatial_drift-1e-6).all()
+features = np.concatenate([features, np.stack([spatial, power-spatial,
+                           spatial_drift, drift-spatial_drift], axis=-1)], axis=-1)
 predictions = np.concatenate(predictions, axis=2)
 im, gt, labels, flag = np.array(keys).T
 hit = predictions[..., 0] == labels
@@ -97,7 +106,8 @@ for name, ref, idx in [('gift', original, 4), ('off', off, 5)]:
 
 rows = []
 for j, name in enumerate(('relative_rms', 'objective', 'spatial_fraction', 'centered_error',
-                          'in_boxes', 'outside_boxes')):
+                          'in_boxes', 'outside_boxes', 'spatial_power', 'mean_power',
+                          'spatial_drift', 'mean_drift')):
     for v, view in enumerate(('low_contrast', 'defocus', 'train_appearance')):
         for level, x in zip(('11', '15', '23', 'avg'), [features[:, v, :, k, j] for k in range(3)]+[features[:, v, :, :, j].mean(2)]):
             a, b = x.T
@@ -107,11 +117,17 @@ for j, name in enumerate(('relative_rms', 'objective', 'spatial_fraction', 'cent
 write('features', 'metric view level gift delta diff low high', rows)
 
 both = fixed & hit[0, 0] & hit[0, 4]
-both_corr = both & (predictions[0, 1, :, 0] >= 0) & ~hit[0, 1] & ~hit[0, 5]
+both_corr = both & (predictions[0, [1, 5], :, 0] >= 0).all(0) & ~hit[0, 1] & ~hit[0, 5]
+eligible = (predictions[0, :, :, 0] >= 0).all(0)
+g_corr = eligible & hit[0, 4] & ~hit[0, 5]
+d_corr = eligible & hit[0, 0] & ~hit[0, 1]
+cohorts = [('fixed97', fixed), ('legacy92', old), ('both_clean_correct', both),
+           ('both_corrected', both_corr), ('other_objects_same_images', ~fixed),
+           ('cpu_gift_corrected', g_corr), ('cpu_delta_corrected', d_corr),
+           ('either_corrected', g_corr | d_corr), ('all_objects', np.ones_like(fixed)),
+           ('initial_split', fixed & np.isin(im, first)), ('remaining_split', fixed & ~np.isin(im, first))]
 rows = []
-for group, mask in [('fixed97', fixed), ('legacy92', old), ('both_clean_correct', both),
-                    ('both_corrected', both_corr), ('other_objects_same_images', ~fixed),
-                    ('initial_split', fixed & np.isin(im, first)), ('remaining_split', fixed & ~np.isin(im, first))]:
+for group, mask in cohorts:
     if not mask.any():
         continue
     for k, name in enumerate(names):
@@ -121,8 +137,7 @@ for group, mask in [('fixed97', fixed), ('legacy92', old), ('both_clean_correct'
             print(group, name, mask.sum(), values)
 write('cohorts', 'group variant n clean low_contrast defocus missing_clean missing_low missing_defocus', rows)
 rows = []
-for group, mask in [('fixed97', fixed), ('legacy92', old), ('both_clean_correct', both),
-                    ('other_objects_same_images', ~fixed)]:
+for group, mask in cohorts:
     if not mask.any():
         continue
     for v, view in enumerate(views):
@@ -132,3 +147,24 @@ for group, mask in [('fixed97', fixed), ('legacy92', old), ('both_clean_correct'
                          *paired(100*(x.astype(int)-y), im[mask])])
 write('changes', 'group view variant ref n gained lost delta_pp lo_pp hi_pp', rows)
 np.savez(outdir/'objects.npz', keys=keys, predictions=predictions, names=names, views=views)
+
+# Difference in the on-off gains. When comparing representations in a
+# fixed downstream detector the shared off prediction cancels exactly.
+rows = []
+for group, mask in cohorts:
+    for v, view in enumerate(views):
+        for name, values in [('correct_pp', hit.astype(float)*100),
+                             ('margin', predictions[..., 1]), ('true_score', predictions[..., 2])]:
+            use = mask & np.isfinite(values[v]).all(0)
+            if not use.any():
+                continue
+            delta, doff, db_gh, gb_dh, gift, goff = values[v][:, use]
+            for test, x, y in [('on_off', delta-doff, gift-goff),
+                               ('backbone_G_head', db_gh, gift),
+                               ('backbone_D_head', delta, gb_dh),
+                               ('downstream_G_backbone', gb_dh, gift),
+                               ('downstream_D_backbone', delta, db_gh),
+                               ('off', doff, goff), ('full', delta, gift)]:
+                rows.append([group, view, name, test, use.sum(), x.mean(), y.mean(),
+                             *paired(x-y, im[use])])
+write('mechanism', 'group view metric test n delta gift diff lo hi', rows)
