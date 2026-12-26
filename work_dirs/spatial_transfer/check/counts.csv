@@ -1,0 +1,9 @@
+category,source_images,eligible_images,n,peer
+bus,612,76,91,28
+bike,612,30,44,17
+car,612,584,2905,2831
+motor,612,17,20,4
+person,612,100,201,135
+rider,612,29,36,10
+truck,612,174,249,127
+all,612,592,3546,3152

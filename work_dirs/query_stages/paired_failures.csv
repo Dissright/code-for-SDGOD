@@ -1,0 +1,17 @@
+model,view,size,eligible,no_dense_box,selection,decoder,filtered,wrong_label_only
+base,defocus,32-48,326,0,3,5,3,2
+base,defocus,48-96,770,0,0,0,10,2
+base,defocus,96+,613,0,0,0,2,0
+base,defocus,all,1709,0,3,5,15,4
+base,low_contrast,32-48,326,0,0,0,3,0
+base,low_contrast,48-96,770,0,1,0,0,0
+base,low_contrast,96+,613,0,0,0,0,0
+base,low_contrast,all,1709,0,1,0,3,0
+gift,defocus,32-48,330,1,1,2,10,1
+gift,defocus,48-96,775,1,0,1,6,1
+gift,defocus,96+,614,0,0,0,1,0
+gift,defocus,all,1719,2,1,3,17,2
+gift,low_contrast,32-48,330,0,0,1,2,2
+gift,low_contrast,48-96,775,0,0,0,0,0
+gift,low_contrast,96+,614,0,0,0,0,0
+gift,low_contrast,all,1719,0,0,1,2,2

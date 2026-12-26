@@ -1,0 +1,15 @@
+view,category,targets,negative_images,pairs
+low_contrast,bus,97,83,7954
+low_contrast,bike,51,32,1581
+low_contrast,car,3316,590,1953124
+low_contrast,motor,27,23,594
+low_contrast,person,258,123,31476
+low_contrast,rider,41,30,1189
+low_contrast,truck,298,203,60196
+defocus,bus,97,83,7954
+defocus,bike,48,32,1488
+defocus,car,3309,590,1949001
+defocus,motor,25,23,550
+defocus,person,254,123,30988
+defocus,rider,41,30,1189
+defocus,truck,295,203,59590

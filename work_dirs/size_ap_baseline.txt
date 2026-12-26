@@ -1,0 +1,57 @@
+nohup: 忽略输入
+tools/pseudo_domain/size_ap.py:75: RuntimeWarning: invalid value encountered in scalar divide
+  print(f'{dom:>22} ' + ' '.join(f'{v / s:>8.2f}'
+mAP@0.5 by object size (COCO bins on the original image)
+                domain    small   medium    large   #GT small/medium/large
+  source(clean subset)     0.00    68.48    82.42   0/4255/2313
+         daytime_foggy     0.00    37.75    73.31   0/23771/19230
+            dusk_rainy     0.00    56.24    74.40   0/13670/9396
+           night_rainy     0.00    35.10    60.20   0/8527/5304
+
+relative retention vs source (target mAP / source mAP)
+         daytime_foggy      nan     0.55     0.89
+            dusk_rainy      nan     0.82     0.90
+           night_rainy      nan     0.51     0.73
+
+per-class AP by size (#GT in brackets)
+-- source(clean subset)
+     bus      -(    0)   61.6(   80)   88.8(   81)
+    bike      -(    0)   53.4(   59)   69.0(   13)
+     car      -(    0)   88.7( 3480)   90.8( 1928)
+   motor      -(    0)   68.2(   26)   78.5(   10)
+  person      -(    0)   80.6(  314)   90.2(   61)
+   rider      -(    0)   66.4(   37)   78.9(   15)
+   truck      -(    0)   60.5(  259)   80.8(  205)
+-- daytime_foggy
+     bus      -(    0)   21.6(  164)   69.4(  338)
+    bike      -(    0)   29.4( 2188)   61.1( 1311)
+     car      -(    0)   59.2(13610)   90.1(11962)
+   motor      -(    0)   27.8(  370)   66.9(  329)
+  person      -(    0)   54.7( 6285)   84.3( 4299)
+   rider      -(    0)   49.8(  900)   76.9(  618)
+   truck      -(    0)   21.7(  254)   64.5(  373)
+-- dusk_rainy
+     bus      -(    0)   52.8(  276)   80.0(  355)
+    bike      -(    0)   49.8(  151)   64.6(   42)
+     car      -(    0)   84.2(11171)   90.3( 7553)
+   motor      -(    0)   37.0(   46)   57.7(   28)
+  person      -(    0)   61.7( 1143)   77.9(  433)
+   rider      -(    0)   50.8(   52)   70.6(   23)
+   truck      -(    0)   57.3(  831)   79.7(  962)
+-- night_rainy
+     bus      -(    0)   37.7(   90)   77.8(  136)
+    bike      -(    0)   25.9(   62)   41.3(   36)
+     car      -(    0)   60.7( 7762)   86.9( 4744)
+   motor      -(    0)   15.8(   21)   20.4(   10)
+  person      -(    0)   42.5(  377)   71.7(  109)
+   rider      -(    0)   20.9(   23)   55.2(   18)
+   truck      -(    0)   42.3(  192)   68.1(  251)
+
+share of small objects per class, all target domains pooled
+     bus small 0.00  medium 0.39  (n=1359)
+    bike small 0.00  medium 0.63  (n=3790)
+     car small 0.00  medium 0.57  (n=56802)
+   motor small 0.00  medium 0.54  (n=804)
+  person small 0.00  medium 0.62  (n=12646)
+   rider small 0.00  medium 0.60  (n=1634)
+   truck small 0.00  medium 0.45  (n=2863)

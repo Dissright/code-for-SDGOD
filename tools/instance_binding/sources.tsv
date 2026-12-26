@@ -1,0 +1,10 @@
+文献	核对位置	原始出处
+Objects as Addresses: Instance Binding in Vision Transformer Attention	§3–4, Appendix C.1, E	https://arxiv.org/abs/2611.17240
+DINOv3	§4.1–4.2	https://arxiv.org/abs/2508.10104
+Vision Transformers Need Registers	§2	https://arxiv.org/abs/2309.16588
+ContextShift: A Controlled Benchmark for Context Dependence in Object Detection	Abstract, Introduction	https://arxiv.org/abs/2606.09495
+GIFT: Representation Geometry Matters for Single-Domain Generalized Object Detection	本地 PDF, Motivation	https://arxiv.org/abs/2610.35374
+Finding Distributed Object-Centric Properties in Self-Supervised Transformers	Abstract, Limitations	https://openaccess.thecvf.com/content/CVPR2026/papers/Rawlekar_Finding_Distributed_Object-Centric_Properties_in_Self-Supervised_Transformers_CVPR_2026_paper.pdf
+Vision Transformers Need More Than Registers	Abstract, Tab. 4	https://openaccess.thecvf.com/content/CVPR2026/papers/Shi_Vision_Transformers_Need_More_Than_Registers_CVPR_2026_paper.pdf
+UniRefiner: Teaching Pre-trained ViTs to Self-Dispose Dross via Contrastive Register	Abstract	https://openaccess.thecvf.com/content/CVPR2026/papers/Qiu_UniRefiner_Teaching_Pre-trained_ViTs_to_Self-Dispose_Dross_via_Contrastive_Register_CVPR_2026_paper.pdf
+CLIP Under the Microscope: A Fine-Grained Analysis of Multi-Object Representation	Abstract	https://openaccess.thecvf.com/content/CVPR2025/papers/Abbasi_CLIP_Under_the_Microscope_A_Fine-Grained_Analysis_of_Multi-Object_Representation_CVPR_2025_paper.pdf

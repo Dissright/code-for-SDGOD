@@ -1,0 +1,67 @@
+MERGED Resolution vs corruption probe (frozen DINOv2 RoI linear clf)
+Sources: logs_val/probe_res_vs_corrupt.log (640/960) + probe_res_vs_corrupt_1280.txt
+Focus: size [32,64) object accuracy (%)
+
+--- L7 [32,64) ---
+cond             640     960    1280
+clean          73.9   74.0   76.6
+fog_heavy      17.6    1.3   22.0
+darken         20.2   19.1   36.6
+rain_heavy     36.3   33.1   29.5
+delta vs 640 (pp):
+clean          +0.0   +0.1   +2.7
+fog_heavy      +0.0  -16.3   +4.4
+darken         +0.0   -1.1  +16.4
+rain_heavy     +0.0   -3.2   -6.8
+retention cond/clean:
+fog_heavy      0.24   0.02   0.29
+darken         0.27   0.26   0.48
+rain_heavy     0.49   0.45   0.39
+
+--- L11 [32,64) ---
+cond             640     960    1280
+clean          83.3   80.7   83.9
+fog_heavy      42.0   36.8   56.2
+darken         66.5   40.9   43.4
+rain_heavy     76.5   70.8   71.1
+delta vs 640 (pp):
+clean          +0.0   -2.6   +0.6
+fog_heavy      +0.0   -5.2  +14.2
+darken         +0.0  -25.6  -23.1
+rain_heavy     +0.0   -5.7   -5.4
+retention cond/clean:
+fog_heavy      0.50   0.46   0.67
+darken         0.80   0.51   0.52
+rain_heavy     0.92   0.88   0.85
+
+--- L23 [32,64) ---
+cond             640     960    1280
+clean          90.3   90.1   89.6
+fog_heavy      68.0   62.6   60.9
+darken         71.6   78.1   64.5
+rain_heavy     87.1   85.3   86.9
+delta vs 640 (pp):
+clean          +0.0   -0.2   -0.7
+fog_heavy      +0.0   -5.4   -7.1
+darken         +0.0   +6.5   -7.1
+rain_heavy     +0.0   -1.8   -0.2
+retention cond/clean:
+fog_heavy      0.75   0.69   0.68
+darken         0.79   0.87   0.72
+rain_heavy     0.96   0.95   0.97
+
+========== VERDICT (primary: L23, bin 32-64) ==========
+fog_heavy: 68.0 -> 60.9 (gain -7.1 pp); gap_to_clean 22.3 -> 28.7; closed=-0.29
+  -> leans WIPEOUT
+darken: 71.6 -> 64.5 (gain -7.1 pp); gap_to_clean 18.7 -> 25.1; closed=-0.34
+  -> leans WIPEOUT
+rain_heavy: 87.1 -> 86.9 (gain -0.2 pp); gap_to_clean 3.2 -> 2.7; closed=0.00
+  -> leans WIPEOUT
+L23 overall: PIXEL WIPEOUT (explanation 2) (res_votes=0, wipe_votes=3)
+
+Notes:
+- fog_heavy worsens from 640 to 1280 (-7.1 pp).
+- darken: 640->960 +6.5 then 1280 falls below 640.
+- rain_heavy nearly flat; already close to clean.
+- clean flat (~90) across scales.
+Implication: raising input resolution does NOT systematically recover small-object semantics under uniform corruptions.

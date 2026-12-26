@@ -1,0 +1,39 @@
+qkv
+skew_op trained mean 2.39200% p2.5,50,97.5 [1.14189093 1.74807306 5.36658145]
+skew_op random mean 0.16085% p2.5,50,97.5 [0.06395007 0.15490283 0.29114321]
+trained above random max 16/16
+proj_op trained mean 2.60104% p2.5,50,97.5 [1.17344955 1.82426538 6.25341646]
+proj_op random mean 0.16143% p2.5,50,97.5 [0.06402706 0.15544107 0.29278182]
+trained above random max 16/16
+max cond 1.09600 fitted c -1.97844 .. -1.86581
+skew/rot 1.692605%
+sym/rot 98.305962%
+project/rot 1.787265%
+fit_error/rot 1.746442%
+gate_error/rot 0.013833%
+row/rot 3.278227%
+space/diag 0.66545% cosine 0.044703 rot/diag 2.8853 subspace/isotropic 6.2777
+proj
+skew_op trained mean 8.04940% p2.5,50,97.5 [ 2.94011214  9.1260635  11.39815714]
+skew_op random mean 0.49069% p2.5,50,97.5 [0.19560369 0.47001062 0.88596508]
+trained above random max 16/16
+proj_op trained mean 12.46332% p2.5,50,97.5 [ 3.26071859 12.65544782 22.93157128]
+proj_op random mean 0.49611% p2.5,50,97.5 [0.19636764 0.4740989  0.90422736]
+trained above random max 16/16
+max cond 1.49171 fitted c -1.96254 .. -1.58955
+skew/rot 7.491654%
+sym/rot 92.492540%
+project/rot 10.746159%
+fit_error/rot 9.490326%
+gate_error/rot 0.013878%
+row/rot 2.459425%
+space/diag 0.95596% cosine 0.025739 rot/diag 4.3886 subspace/isotropic 2.1850
+all
+max cond 1.49171 fitted c -1.97844 .. -1.58955
+skew/rot 2.849011%
+sym/rot 97.146689%
+project/rot 3.573786%
+fit_error/rot 3.290675%
+gate_error/rot 0.013842%
+row/rot 3.114947%
+space/diag 0.70633% cosine 0.041389 rot/diag 3.0968 subspace/isotropic 4.4499

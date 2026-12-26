@@ -1,0 +1,6 @@
+domain,classes_with_gt,original_dump_sample_ap
+clean,7,77.8702552968148
+daytime_foggy,7,57.141911934515456
+dusk_rainy,7,67.97707234616287
+night_rainy,7,61.51658021366393
+Night-Sunny,7,76.36469769045873

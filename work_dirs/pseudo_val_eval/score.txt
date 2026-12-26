@@ -1,0 +1,33 @@
+996 source images per condition, 1000 joint replicates
+    condition  baseline   dirbank    random
+        clean     71.53     71.46     71.61
+  -- near (bank-candidate relatives) --
+    fog_heavy     27.99     26.46     25.21
+   rain_heavy     58.55     58.86     58.13
+       darken     33.52     31.07     31.93
+  -- far (no counterpart in the bank) --
+      defocus     65.39     64.58     64.46
+         jpeg     68.14     67.95     68.34
+ low_contrast     72.00     71.35     71.74
+   overexpose     71.46     69.94     71.03
+   color_cast     71.01     70.81     71.27
+     pixelate     59.28     58.14     58.00
+    sun_flare     68.41     68.42     67.40
+       shadow     70.30     70.48     71.16
+  -- group means --
+         near     40.02     38.80     38.42
+          far     68.25     67.71     67.93
+
+pairwise differences, 95% CI over images
+  dirbank - baseline  clean: -0.08 [-2.37, +2.12]  P(<=0)=0.519
+  dirbank - baseline   near: -1.23 [-2.40, -0.12]  P(<=0)=0.986
+  dirbank - baseline    far: -0.54 [-1.66, +0.85]  P(<=0)=0.719
+   random - baseline  clean: +0.08 [-1.79, +2.52]  P(<=0)=0.345
+   random - baseline   near: -1.60 [-2.52, -0.58]  P(<=0)=0.999
+   random - baseline    far: -0.33 [-1.72, +1.24]  P(<=0)=0.593
+   random - dirbank   clean: +0.16 [-1.61, +2.60]  P(<=0)=0.323
+   random - dirbank    near: -0.37 [-1.35, +0.80]  P(<=0)=0.743
+   random - dirbank     far: +0.22 [-1.08, +1.60]  P(<=0)=0.398
+DONE
+DONE
+DONE

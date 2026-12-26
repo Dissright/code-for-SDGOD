@@ -1,0 +1,3 @@
+model,epoch,clean,daytime_foggy,dusk_rainy,night_rainy,Night-Sunny,mPC,source_log_local,target_metrics
+SET-HBS,12,78.72,59.23,65.05,49.19,63.24,59.18,work_dirs/gift_sethbs_bs2_noaccum/launch.log,work_dirs/gift_sethbs_bs2_noaccum/hbs_full_12ep/target_test/20261214_194438/20261214_194438.json
+Delta,12,75.27,59.25,65.25,50.25,62.90,59.41,work_dirs/gift_delta/delta_1gpu_acc1_bs2_12ep/launch.log,work_dirs/gift_delta/delta_1gpu_acc1_bs2_12ep/target_test/20261219_192108/20261219_192108.json

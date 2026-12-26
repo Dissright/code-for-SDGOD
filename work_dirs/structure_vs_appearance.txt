@@ -1,0 +1,125 @@
+Paired cosine similarity (clean vs corruption), higher = more stable
+raw = appearance; IN = channel instance-norm then RoI (de-style); edge = Sobel orientation hist in box
+
+== fog_heavy  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.635
+    L7: raw=0.312  IN=0.322  (IN-raw=+0.010)
+    L11: raw=0.478  IN=0.420  (IN-raw=-0.058)
+    L23: raw=0.786  IN=0.660  (IN-raw=-0.127)
+  size [64,128)  edge_cos=0.748
+    L7: raw=0.367  IN=0.383  (IN-raw=+0.016)
+    L11: raw=0.519  IN=0.484  (IN-raw=-0.034)
+    L23: raw=0.820  IN=0.712  (IN-raw=-0.108)
+  size [128,100000.0)  edge_cos=0.852
+    L7: raw=0.489  IN=0.542  (IN-raw=+0.053)
+    L11: raw=0.569  IN=0.619  (IN-raw=+0.050)
+    L23: raw=0.881  IN=0.810  (IN-raw=-0.072)
+  ALL sizes:
+    edge_cos=0.728
+    L7: raw=0.374  IN=0.396  (IN-raw=+0.022)
+    L11: raw=0.514  IN=0.491  (IN-raw=-0.024)
+    L23: raw=0.821  IN=0.714  (IN-raw=-0.107)
+
+== darken  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.862
+    L7: raw=0.544  IN=0.511  (IN-raw=-0.032)
+    L11: raw=0.667  IN=0.579  (IN-raw=-0.088)
+    L23: raw=0.844  IN=0.741  (IN-raw=-0.103)
+  size [64,128)  edge_cos=0.897
+    L7: raw=0.588  IN=0.552  (IN-raw=-0.036)
+    L11: raw=0.685  IN=0.608  (IN-raw=-0.077)
+    L23: raw=0.848  IN=0.742  (IN-raw=-0.106)
+  size [128,100000.0)  edge_cos=0.949
+    L7: raw=0.619  IN=0.583  (IN-raw=-0.036)
+    L11: raw=0.686  IN=0.648  (IN-raw=-0.038)
+    L23: raw=0.878  IN=0.782  (IN-raw=-0.096)
+  ALL sizes:
+    edge_cos=0.895
+    L7: raw=0.578  IN=0.543  (IN-raw=-0.035)
+    L11: raw=0.678  IN=0.606  (IN-raw=-0.072)
+    L23: raw=0.854  IN=0.751  (IN-raw=-0.102)
+
+== rain_heavy  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.780
+    L7: raw=0.820  IN=0.753  (IN-raw=-0.067)
+    L11: raw=0.854  IN=0.790  (IN-raw=-0.064)
+    L23: raw=0.939  IN=0.892  (IN-raw=-0.047)
+  size [64,128)  edge_cos=0.760
+    L7: raw=0.846  IN=0.813  (IN-raw=-0.033)
+    L11: raw=0.868  IN=0.828  (IN-raw=-0.039)
+    L23: raw=0.949  IN=0.917  (IN-raw=-0.032)
+  size [128,100000.0)  edge_cos=0.696
+    L7: raw=0.847  IN=0.872  (IN-raw=+0.025)
+    L11: raw=0.847  IN=0.861  (IN-raw=+0.014)
+    L23: raw=0.942  IN=0.944  (IN-raw=+0.001)
+  ALL sizes:
+    edge_cos=0.753
+    L7: raw=0.836  IN=0.803  (IN-raw=-0.033)
+    L11: raw=0.857  IN=0.821  (IN-raw=-0.036)
+    L23: raw=0.943  IN=0.914  (IN-raw=-0.030)
+
+== pixelate  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.880
+    L7: raw=0.834  IN=0.765  (IN-raw=-0.068)
+    L11: raw=0.849  IN=0.815  (IN-raw=-0.033)
+    L23: raw=0.948  IN=0.918  (IN-raw=-0.030)
+  size [64,128)  edge_cos=0.905
+    L7: raw=0.874  IN=0.854  (IN-raw=-0.020)
+    L11: raw=0.873  IN=0.868  (IN-raw=-0.005)
+    L23: raw=0.968  IN=0.947  (IN-raw=-0.021)
+  size [128,100000.0)  edge_cos=0.926
+    L7: raw=0.901  IN=0.921  (IN-raw=+0.020)
+    L11: raw=0.889  IN=0.920  (IN-raw=+0.031)
+    L23: raw=0.985  IN=0.973  (IN-raw=-0.012)
+  ALL sizes:
+    edge_cos=0.900
+    L7: raw=0.864  IN=0.835  (IN-raw=-0.030)
+    L11: raw=0.867  IN=0.859  (IN-raw=-0.008)
+    L23: raw=0.964  IN=0.942  (IN-raw=-0.023)
+
+== defocus  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.864
+    L7: raw=0.794  IN=0.754  (IN-raw=-0.040)
+    L11: raw=0.864  IN=0.835  (IN-raw=-0.030)
+    L23: raw=0.960  IN=0.937  (IN-raw=-0.024)
+  size [64,128)  edge_cos=0.930
+    L7: raw=0.843  IN=0.842  (IN-raw=-0.001)
+    L11: raw=0.894  IN=0.889  (IN-raw=-0.005)
+    L23: raw=0.977  IN=0.962  (IN-raw=-0.015)
+  size [128,100000.0)  edge_cos=0.969
+    L7: raw=0.897  IN=0.923  (IN-raw=+0.026)
+    L11: raw=0.916  IN=0.938  (IN-raw=+0.023)
+    L23: raw=0.989  IN=0.980  (IN-raw=-0.009)
+  ALL sizes:
+    edge_cos=0.913
+    L7: raw=0.837  IN=0.826  (IN-raw=-0.010)
+    L11: raw=0.887  IN=0.879  (IN-raw=-0.008)
+    L23: raw=0.973  IN=0.956  (IN-raw=-0.017)
+
+== jpeg  (n_boxes=2583) ==
+  size [32,64)  edge_cos=0.985
+    L7: raw=0.951  IN=0.919  (IN-raw=-0.032)
+    L11: raw=0.952  IN=0.917  (IN-raw=-0.035)
+    L23: raw=0.979  IN=0.962  (IN-raw=-0.017)
+  size [64,128)  edge_cos=0.991
+    L7: raw=0.959  IN=0.941  (IN-raw=-0.018)
+    L11: raw=0.959  IN=0.932  (IN-raw=-0.027)
+    L23: raw=0.986  IN=0.972  (IN-raw=-0.014)
+  size [128,100000.0)  edge_cos=0.992
+    L7: raw=0.963  IN=0.959  (IN-raw=-0.004)
+    L11: raw=0.951  IN=0.945  (IN-raw=-0.006)
+    L23: raw=0.990  IN=0.979  (IN-raw=-0.011)
+  ALL sizes:
+    edge_cos=0.989
+    L7: raw=0.957  IN=0.936  (IN-raw=-0.020)
+    L11: raw=0.954  IN=0.929  (IN-raw=-0.026)
+    L23: raw=0.984  IN=0.970  (IN-raw=-0.014)
+
+SUMMARY size [32,64): mean cosine
+cond          edge   L7raw L7IN  L11raw L11IN  L23raw L23IN
+fog_heavy     0.635  0.312  0.322  0.478  0.420  0.786  0.660
+darken        0.862  0.544  0.511  0.667  0.579  0.844  0.741
+rain_heavy    0.780  0.820  0.753  0.854  0.790  0.939  0.892
+pixelate      0.880  0.834  0.765  0.849  0.815  0.948  0.918
+defocus       0.864  0.794  0.754  0.864  0.835  0.960  0.937
+jpeg          0.985  0.951  0.919  0.952  0.917  0.979  0.962

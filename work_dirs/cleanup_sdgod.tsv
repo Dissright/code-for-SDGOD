@@ -1,0 +1,11 @@
+action	bytes	path	detail
+remove	1500217006	work_dirs/dirbank_12ep_2gpu/epoch_11.pth	retired DirBank
+remove	1504518318	work_dirs/dirbank_12ep_2gpu/epoch_12.pth	retired DirBank
+remove	70	work_dirs/dirbank_12ep_2gpu/last_checkpoint	/data/yanjianhang/Cauvis-main/work_dirs/dirbank_12ep_2gpu/epoch_12.pth
+remove	1484617518	work_dirs/dirbank_random_12ep_3gpu/epoch_11.pth	retired DirBank
+remove	1487490670	work_dirs/dirbank_random_12ep_3gpu/epoch_12.pth	retired DirBank
+remove	77	work_dirs/dirbank_random_12ep_3gpu/last_checkpoint	/data/yanjianhang/Cauvis-main/work_dirs/dirbank_random_12ep_3gpu/epoch_12.pth
+remove	1548551789	work_dirs/gift_delta/delta_1gpu_acc1_bs2_12ep/epoch_11.pth	epoch_12.pth verified and retained
+remove	1648402093	work_dirs/gift_sethbs_bs2_noaccum/hbs_full_12ep/epoch_11.pth	epoch_12.pth verified and retained
+remove	1544828845	work_dirs/gift_sethbs_retry/control_full_12ep/epoch_11.pth	epoch_12.pth verified and retained
+deduplicate	176928969	work_dirs/bootstrap/base_night_sunny.pkl	work_dirs/size_12ep/base_ns.pkl

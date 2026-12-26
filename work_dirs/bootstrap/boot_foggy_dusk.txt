@@ -1,0 +1,26 @@
+
+===== daytime_foggy: 3756 images, 2000 paired replicates =====
+full-set mAP  baseline 55.94  dirbank 55.62  diff -0.32
+mAP diff      95% CI [-0.78, +0.31]  P(diff<=0) = 0.798
+common-class mAP diff (bus,bike,car,motor,person,rider,truck): -0.32  95% CI [-0.78, +0.31]
+   class    #GT  baseline   dirbank    diff             95% CI  P(<=0)
+     bus    502     54.11     52.85   -1.26 [ -2.58,  +0.60]   0.874
+    bike   3499     41.77     42.05   +0.27 [ -0.55,  +2.01]   0.203
+     car  25572     73.78     73.63   -0.15 [ -0.97,  +0.12]   0.867
+   motor    699     46.80     48.93   +2.13 [ -0.14,  +4.66]   0.035
+  person  10584     66.70     66.38   -0.32 [ -0.73,  +0.11]   0.927
+   rider   1518     61.02     58.84   -2.19 [ -3.46,  -0.79]   0.998
+   truck    627     47.38     46.64   -0.75 [ -2.13,  +0.77]   0.838
+
+===== dusk_rainy: 3485 images, 2000 paired replicates =====
+full-set mAP  baseline 61.98  dirbank 61.12  diff -0.86
+mAP diff      95% CI [-2.32, +0.58]  P(diff<=0) = 0.890
+common-class mAP diff (bus,car,person,truck): -0.36  95% CI [-0.94, +0.16]
+   class    #GT  baseline   dirbank    diff             95% CI  P(<=0)
+     bus    631     67.57     68.65   +1.08 [ -0.36,  +2.23]   0.082
+    bike    193     51.11     49.33   -1.78 [ -5.84,  +2.13]   0.794
+     car  18724     85.14     84.85   -0.29 [ -0.53,  +0.01]   0.971
+   motor     74     43.83     44.15   +0.32 [ -4.82,  +6.40]   0.404
+  person   1576     63.69     61.87   -1.83 [ -3.30,  -0.36]   0.992
+   rider     75     53.16     50.03   -3.14 [ -9.89,  +2.96]   0.873
+   truck   1793     69.36     68.98   -0.38 [ -1.23,  +0.52]   0.764
